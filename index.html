@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MoodTune — Mood-Based Music & Movie Recommender</title>
+<meta name="description" content="AI-powered mood-based music, movie, and wellness recommender with real facial expression detection, voice input, text sentiment, and Spotify integration." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<style>
+  :root { color-scheme: dark; }
+  html, body, #root { height: 100%; }
+  body { background: #0b0815; color: #f5f3ff; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+  .glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); }
+  .grad-bg {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(139,92,246,0.25), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(236,72,153,0.18), transparent 60%),
+      radial-gradient(800px 500px at 50% 120%, rgba(56,189,248,0.18), transparent 60%),
+      #0b0815;
+  }
+  html.light body, html.light #root { background: #f7f5ff; color: #1f1b2e; }
+  html.light .grad-bg {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(139,92,246,0.22), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(236,72,153,0.16), transparent 60%),
+      radial-gradient(800px 500px at 50% 120%, rgba(56,189,248,0.16), transparent 60%),
+      #f7f5ff;
+  }
+  html.light .glass { background: rgba(255,255,255,0.7); border: 1px solid rgba(31,27,46,0.08); }
+  .pulse-dot { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.35 } }
+  .scroll-x { overflow-x: auto; scrollbar-width: thin; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .chip { padding: 6px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .card-hover { transition: transform .2s ease; }
+  .card-hover:hover { transform: translateY(-2px); }
+  .btn { padding: 10px 16px; border-radius: 12px; font-weight: 600; transition: all .2s; cursor: pointer; border: none; display: inline-block; text-align: center; text-decoration: none; }
+  .btn-primary { background: linear-gradient(90deg,#8b5cf6,#ec4899); color: white; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: inherit; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  html.light .btn-ghost { background: rgba(31,27,46,0.06); }
+  html.light .btn-ghost:hover { background: rgba(31,27,46,0.12); }
+  .toast { animation: slideUp .3s ease-out; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  input, textarea, select { background: rgba(0,0,0,0.25); color: inherit; }
+  html.light input, html.light textarea, html.light select { background: rgba(255,255,255,0.7); }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #c084fc; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="env,react" src="app.js"></script>
+</body>
+</html>
